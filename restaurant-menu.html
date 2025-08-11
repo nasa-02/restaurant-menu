@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Restaurant Menu</title>
+  <style>
+    /* --- Simple responsive menu, edit the --brand-- variables below --- */
+    :root{
+      --brand-bg:#b22222;   /* header background */
+      --accent:#c94a4a;     /* price / accents */
+      --page-bg:#fffaf0;
+      --card-bg:#ffffff;
+      --text:#222;
+      --max-width:980px;
+      --gap:18px;
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; color:var(--text);background:var(--page-bg)}
+
+    header{background:var(--brand-bg); color:white; padding:28px 16px; text-align:center}
+    header h1{margin:0;font-size:clamp(20px,4vw,36px);letter-spacing:0.4px}
+    header p{margin:6px 0 0;font-size:14px;opacity:0.95}
+
+    main{max-width:var(--max-width);margin:20px auto;padding:0 16px}
+
+    .controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+    .search{flex:1 1 240px;max-width:480px}
+    input[type=search], select{width:100%;padding:10px 12px;font-size:15px;border-radius:8px;border:1px solid #e5e5e5}
+
+    .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:var(--gap)}
+    .card{background:var(--card-bg);border-radius:var(--radius);box-shadow:0 6px 18px rgba(0,0,0,0.06);overflow:hidden;display:flex;flex-direction:column}
+
+    .card img{width:100%;height:160px;object-fit:cover}
+    .card-body{padding:12px 14px;flex:1;display:flex;flex-direction:column}
+    .row{display:flex;align-items:center;justify-content:space-between}
+
+    .title{font-weight:700;font-size:16px}
+    .price{color:var(--accent);font-weight:700}
+    .desc{margin-top:8px;font-size:14px;color:#555;line-height:1.35}
+    .tags{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+    .tag{padding:6px 8px;background:#f3f3f3;border-radius:999px;font-size:12px;color:#444}
+
+    footer{max-width:var(--max-width);margin:22px auto 60px;padding:0 16px;text-align:center;color:#666;font-size:14px}
+
+    /* big friendly tap targets for phones */
+    @media (max-width:420px){
+      .card img{height:140px}
+      .desc{font-size:13px}
+    }
+
+    /* small helper: visually hidden (for accessibility) */
+    .sr-only{position:absolute;left:-9999px}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍽 My Menu</h1>
+    <p>Open on any phone — tap items for details. Edit this file to change content.</p>
+  </header>
+
+  <main>
+    <div class="controls">
+      <input id="search" class="search" type="search" placeholder="Search dishes or ingredients..." aria-label="Search menu">
+      <select id="category">
+        <option value="all">All categories</option>
+        <option value="starters">Starters</option>
+        <option value="mains">Mains</option>
+        <option value="desserts">Desserts</option>
+        <option value="drinks">Drinks</option>
+      </select>
+    </div>
+
+    <section id="menu" class="menu-grid">
+      <!--
+        Menu items go here. Each item is a .card with data attributes used for filtering.
+        To add/remove items: copy one .card block and update the content.
+        For images: either put images in an `images/` folder next to this file and set src accordingly,
+        or replace the <img src> with a full URL to an image.
+      -->
+
+      <article class="card" data-name="Cheeseburger" data-category="mains" data-tags="beef,cheese,burger">
+        <img src="images/cheeseburger.jpg" alt="Cheeseburger - replace with your image">
+        <div class="card-body">
+          <div class="row">
+            <div class="title">Cheeseburger</div>
+            <div class="price">$8.99</div>
+          </div>
+          <div class="desc">Juicy beef patty with melted cheddar, lettuce, tomato and our special sauce.</div>
+          <div class="tags">
+            <span class="tag">Beef</span>
+            <span class="tag">Popular</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-name="Margherita Pizza" data-category="mains" data-tags="vegetarian,pizza">
+        <img src="images/margherita.jpg" alt="Margherita pizza - replace with your image">
+        <div class="card-body">
+          <div class="row">
+            <div class="title">Margherita Pizza</div>
+            <div class="price">$12.50</div>
+          </div>
+          <div class="desc">Classic tomato sauce, fresh mozzarella and basil — simple and delicious.</div>
+          <div class="tags">
+            <span class="tag">Vegetarian</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-name="Caesar Salad" data-category="starters" data-tags="salad,vegetarian">
+        <img src="images/caesar.jpg" alt="Caesar salad - replace with your image">
+        <div class="card-body">
+          <div class="row">
+            <div class="title">Caesar Salad</div>
+            <div class="price">$7.50</div>
+          </div>
+          <div class="desc">Crisp romaine, parmesan, croutons and Caesar dressing.</div>
+          <div class="tags">
+            <span class="tag">Fresh</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-name="Chocolate Cake" data-category="desserts" data-tags="dessert,chocolate">
+        <img src="images/chocolate_cake.jpg" alt="Chocolate cake - replace with your image">
+        <div class="card-body">
+          <div class="row">
+            <div class="title">Chocolate Cake</div>
+            <div class="price">$5.00</div>
+          </div>
+          <div class="desc">Rich chocolate layer cake with a silky ganache.</div>
+          <div class="tags">
+            <span class="tag">Sweet</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-name="Lemon Iced Tea" data-category="drinks" data-tags="drink,non-alcoholic">
+        <img src="images/ice_tea.jpg" alt="Lemon iced tea - replace with your image">
+        <div class="card-body">
+          <div class="row">
+            <div class="title">Lemon Iced Tea</div>
+            <div class="price">$2.50</div>
+          </div>
+          <div class="desc">Freshly brewed iced tea with lemon and mint.</div>
+          <div class="tags">
+            <span class="tag">Cold</span>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <p style="margin-top:18px;color:#666;font-size:14px;text-align:center">Tip: Replace the images in `images/` or change the &lt;img src&gt; to online URLs.</p>
+  </main>
+
+  <footer>
+    Made with ♥ — Edit <code>restaurant-menu.html</code> to update items. When ready, host on GitHub Pages or Netlify.
+  </footer>
+
+  <script>
+    // Small JavaScript to support search + category filter.
+    const searchEl = document.getElementById('search');
+    const catEl = document.getElementById('category');
+    const menu = document.getElementById('menu');
+    const cards = Array.from(menu.querySelectorAll('.card'));
+
+    function applyFilter(){
+      const q = searchEl.value.trim().toLowerCase();
+      const cat = catEl.value;
+
+      cards.forEach(card => {
+        const name = (card.dataset.name||'').toLowerCase();
+        const tags = (card.dataset.tags||'').toLowerCase();
+        const category = (card.dataset.category||'').toLowerCase();
+
+        const matchQuery = !q || name.includes(q) || tags.includes(q) || (card.querySelector('.desc')||{textContent:''}).textContent.toLowerCase().includes(q);
+        const matchCat = (cat === 'all') || (category === cat);
+
+        card.style.display = (matchQuery && matchCat) ? '' : 'none';
+      });
+    }
+
+    searchEl.addEventListener('input', applyFilter);
+    catEl.addEventListener('change', applyFilter);
+
+    // Make entire card clickable (toggle a simple highlight) for accessibility
+    cards.forEach(c=>{
+      c.style.cursor = 'pointer';
+      c.addEventListener('click', ()=>{
+        c.classList.toggle('selected');
+        // You could show a modal here with ingredients/allergens if desired
+      });
+    });
+
+    // Accessibility: focus search on load
+    window.addEventListener('load', ()=>searchEl.focus());
+  </script>
+</body>
+</html>
